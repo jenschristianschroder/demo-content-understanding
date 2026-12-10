@@ -192,6 +192,14 @@ The infrastructure deploys:
 - Container App for API (internal ingress)
 - Container App for SPA (external ingress)
 
+The deployment workflow builds and pushes the SPA image with the commit SHA and
+updates the Container App to use it. If the app is in multiple-revision mode,
+verify the new revision is healthy and serving traffic, then deactivate every
+old SPA revision that uses an unpatched image. Review revisions with
+`az containerapp revision list --name <spa-app-name> --resource-group <resource-group>`
+and deactivate each obsolete revision with
+`az containerapp revision deactivate --name <spa-app-name> --resource-group <resource-group> --revision <old-revision>`.
+
 ## TODO — Azure Integration
 
 The app currently returns **realistic mock data** for all 8 scenarios so it's immediately demoable.
